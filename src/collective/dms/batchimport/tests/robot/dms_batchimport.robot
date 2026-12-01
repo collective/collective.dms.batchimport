@@ -1,10 +1,10 @@
 *** Settings ***
-Documentation  collective.dms.batchimport keywords, built on the ui_plone${PLONE_MAJOR}.robot keywords.
+Documentation  collective.dms.batchimport keywords, built on the ui_plone6.robot keywords.
 ...            Fixture (testing.py, ACCEPTANCE): default profile, a categories config, user manager (Manager: the
 ...            control panel and @@fileimport need Manage portal), user importer (Batch importer and Contributor
 ...            roles), user member, folder /incoming. Import and processed directories: temporary directories of
 ...            each test.
-Resource  ui_plone${PLONE_MAJOR}.robot
+Resource  ui_plone6.robot
 Library  OperatingSystem
 
 
