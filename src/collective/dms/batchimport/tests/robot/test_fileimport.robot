@@ -7,8 +7,8 @@ Test Teardown  Close the browser and remove the import directories
 
 *** Test Cases ***
 Import a file into a folder
-    [Documentation]  The owner field is given as main file type on Plone 4 (MIGRATION.md Known issues)
-    [Tags]  plone4-bug
+    [Documentation]  The owner field is given as main file type (MIGRATION.md Known issues)
+    [Tags]  known-bug
     Log in as manager
     Import a file  letter.pdf  dmsincomingmail  incoming  manager
     The page is not an error

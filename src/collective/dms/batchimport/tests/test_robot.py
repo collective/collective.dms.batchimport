@@ -10,13 +10,13 @@ import unittest
 
 # suites needing an optional integration layer, e.g. {"test_facetednav.robot": ADDONS_ACCEPTANCE}
 SUITE_LAYERS = {}
-# scenarios pinning a Plone 4 bug still there (MIGRATION.md Known issues): expected failures, an unexpected
+# scenarios pinning a known bug (MIGRATION.md Known issues): expected failures, an unexpected
 # success fails the run
-EXPECTED_FAILURE_TAGS = {"plone4-bug"}
+EXPECTED_FAILURE_TAGS = {"known-bug"}
 
 
 def expect_failure(test):
-    """unittest.expectedFailure on a robot test, on Python 2 (wrapper) and 3 (attribute of the function)"""
+    """unittest.expectedFailure on a robot test"""
     run = test.runTest
     setattr(test, test._testMethodName, unittest.expectedFailure(lambda: run()))
 

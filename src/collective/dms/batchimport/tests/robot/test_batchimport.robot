@@ -49,8 +49,8 @@ A member can't run the batch import
     The access is refused
 
 The file keys of a metadata file are fields of the main file
-    [Documentation]  RuntimeError on Plone 4 (MIGRATION.md Known issues)
-    [Tags]  plone4-bug
+    [Documentation]  RuntimeError (MIGRATION.md Known issues)
+    [Tags]  known-bug
     Create a scanned file  123-Scan.pdf
     Create a metadata file  123-Scan.pdf.metadata  {"title": "Invoice", "file_title": "Original scan"}
     Set up the incoming mail import

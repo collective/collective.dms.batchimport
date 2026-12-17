@@ -18,6 +18,8 @@ Changelog
   [chris-adam]
 - Raised the profile version to 1000 (Plone 4 dropped).
   [chris-adam]
+- Renamed the robot keyword resource ``ui_plone6.robot`` to ``ui_plone.robot``; ``plone4-bug`` robot tag renamed ``known-bug``.
+  [chris-adam]
 
 
 1.4.0 (2026-01-15)
