@@ -88,7 +88,7 @@ class TestSetup(unittest.TestCase):
         setup = self.portal.portal_setup
         self.assertEqual(
             setup.getLastVersionForProfile("collective.dms.batchimport:default"),
-            ("0001",),
+            ("1000",),
         )
         self.assertNotEqual(
             setup.getLastVersionForProfile("collective.dms.mailcontent:default"),

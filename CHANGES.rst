@@ -16,6 +16,8 @@ Changelog
   [chris-adam]
 - Removed the ``initialize()`` Zope 2 product leftover.
   [chris-adam]
+- Raised the profile version to 1000 (Plone 4 dropped).
+  [chris-adam]
 
 
 1.4.0 (2026-01-15)
