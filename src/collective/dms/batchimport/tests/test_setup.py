@@ -43,9 +43,7 @@ class TestSetup(unittest.TestCase):
             email="importer@example.com", username="importer", password="Import!123"
         )
         api.user.grant_roles(username="importer", roles=["Batch importer"])
-        self.assertTrue(
-            self.installer.uninstall_product("collective.dms.batchimport")
-        )
+        self.assertTrue(self.installer.uninstall_product("collective.dms.batchimport"))
         self.assertFalse(
             self.installer.is_product_installed("collective.dms.batchimport")
         )
@@ -62,7 +60,11 @@ class TestSetup(unittest.TestCase):
         # rolemap.xml: permission back to its default (Manager, acquired), role removed (also from the users)
         permission = "collective.dms.batchimport: Batch import"
         self.assertEqual(
-            [r["name"] for r in self.portal.rolesOfPermission(permission) if r["selected"]],
+            [
+                r["name"]
+                for r in self.portal.rolesOfPermission(permission)
+                if r["selected"]
+            ],
             ["Manager"],
         )
         self.assertTrue(self.portal.acquiredRolesAreUsedBy(permission))
@@ -71,9 +73,7 @@ class TestSetup(unittest.TestCase):
             "Batch importer",
             self.portal.acl_users.portal_role_manager.listRoleIds(),
         )
-        self.assertNotIn(
-            "Batch importer", api.user.get_roles(username="importer")
-        )
+        self.assertNotIn("Batch importer", api.user.get_roles(username="importer"))
 
     def test_hidden_profiles(self):
         utility = getUtility(

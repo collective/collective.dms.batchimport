@@ -2,7 +2,6 @@ from plone import api
 from plone.base.interfaces import INonInstallable
 from zope.interface import implementer
 
-
 ROLE = "Batch importer"
 
 
