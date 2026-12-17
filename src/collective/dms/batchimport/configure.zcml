@@ -57,6 +57,12 @@
       description="Uninstalls the collective.dms.batchimport package"
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/uninstall"
+      post_handler=".setuphandlers.uninstall"
+      />
+
+  <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="collective.dms.batchimport-hiddenprofiles"
       />
 
 </configure>

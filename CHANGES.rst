@@ -12,6 +12,8 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Completed the uninstall profile: Batch import permission reset, Batch importer role removed, profile hidden.
+  [chris-adam]
 
 
 1.4.0 (2026-01-15)

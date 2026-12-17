@@ -6,6 +6,7 @@ from plone.app.testing import login
 from plone.app.testing import logout
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
+from plone.base.interfaces import INonInstallable
 from plone.base.utils import get_installer
 from plone.registry.interfaces import IRegistry
 from zope.component import getUtility
@@ -38,18 +39,49 @@ class TestSetup(unittest.TestCase):
         )
 
     def test_uninstall(self):
-        # Plone 6: uninstall profile (branch)
-        self.installer.uninstall_product("collective.dms.batchimport")
+        api.user.create(
+            email="importer@example.com", username="importer", password="Import!123"
+        )
+        api.user.grant_roles(username="importer", roles=["Batch importer"])
+        self.assertTrue(
+            self.installer.uninstall_product("collective.dms.batchimport")
+        )
         self.assertFalse(
             self.installer.is_product_installed("collective.dms.batchimport")
         )
+        # controlpanel.xml
         actions = self.portal.portal_controlpanel.listActions()
         self.assertNotIn(
             "collective.dms.batchimport", [action.id for action in actions]
         )
+        # registry.xml
         self.assertNotIn(
             "collective.dms.batchimport.batchimport.ISettings.fs_root_directory",
             getUtility(IRegistry),
+        )
+        # rolemap.xml: permission back to its default (Manager, acquired), role removed (also from the users)
+        permission = "collective.dms.batchimport: Batch import"
+        self.assertEqual(
+            [r["name"] for r in self.portal.rolesOfPermission(permission) if r["selected"]],
+            ["Manager"],
+        )
+        self.assertTrue(self.portal.acquiredRolesAreUsedBy(permission))
+        self.assertNotIn("Batch importer", self.portal.validRoles())
+        self.assertNotIn(
+            "Batch importer",
+            self.portal.acl_users.portal_role_manager.listRoleIds(),
+        )
+        self.assertNotIn(
+            "Batch importer", api.user.get_roles(username="importer")
+        )
+
+    def test_hidden_profiles(self):
+        utility = getUtility(
+            INonInstallable, name="collective.dms.batchimport-hiddenprofiles"
+        )
+        self.assertEqual(
+            utility.getNonInstallableProfiles(),
+            ["collective.dms.batchimport:uninstall"],
         )
 
     def test_metadata(self):
