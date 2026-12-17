@@ -1,10 +1,25 @@
 Changelog
 =========
 
-1.4.1 (unreleased)
+2.0.0 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Migrated to Plone 6.2 (Python 3 only, Plone 4 support dropped), based on the work started by @laulaz on `plone6`.
+  [laulaz, chris-adam]
+- Added plone.meta configuration (tox, pre-commit, GitHub Actions).
+  [chris-adam]
+- Switched to PEP 420 native namespace packages.
+  [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
+- Completed the uninstall profile: Batch import permission reset, Batch importer role removed, profile hidden.
+  [chris-adam]
+- Removed the ``initialize()`` Zope 2 product leftover.
+  [chris-adam]
+- Raised the profile version to 1000 (Plone 4 dropped).
+  [chris-adam]
+- Renamed the robot keyword resource ``ui_plone6.robot`` to ``ui_plone.robot``; ``plone4-bug`` robot tag renamed ``known-bug``.
+  [chris-adam]
 
 
 1.4.0 (2026-01-15)
